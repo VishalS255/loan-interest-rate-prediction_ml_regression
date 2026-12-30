@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Interest Rate Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Loan Interest Rate Predictor</h1>
+  <p>Estimates a personal loan's interest rate from the borrower's details, using Lending Club loans issued in 2018.</p>
+
+  {% if rate is not none %}
+  <section class="result" role="status">
+    <span>Predicted interest rate</span>
+    <strong>{{ '%.2f'|format(rate) }}%</strong>
+    <span>Predictions are off by about {{ mae }} percentage points on average.</span>
+  </section>
+  {% endif %}
+
+  {% if errors %}
+  <section class="errors" role="alert">
+    <p>Please fix the following:</p>
+    <ul>{% for message in errors.values() %}<li>{{ message }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <form method="post">
+    {% for name, label, low, high, step, _ in number_fields %}
+    <label>{{ label }}
+      <input type="number" name="{{ name }}" min="{{ low }}" max="{{ high }}" step="{{ step }}" value="{{ values.get(name, '') }}" required>
+    </label>
+    {% endfor %}
+    {% for name, label, options in select_fields %}
+    <label>{{ label }}
+      <select name="{{ name }}">
+        {% for value, text in options.items() %}
+        <option value="{{ value }}" {% if values.get(name) == value %}selected{% endif %}>{{ text }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endfor %}
+    <button type="submit">Predict rate</button>
+  </form>
+  <footer>Educational project. Not a loan offer or financial advice.</footer>
+</main>
+</body>
+</html>

@@ -187,6 +187,20 @@ predicted_rates = model.predict(new_loans_df)
 
 ---
 
+## 🌐 Web App (Flask)
+
+```bash
+pip install -r requirements-app.txt
+python app.py          # open http://127.0.0.1:5000
+python -m unittest discover tests
+```
+
+The app uses its own model, `models/InterestPredAppModel.joblib`, trained by `scripts/train_app_model.py` on the 16 features a person can fill in. On the same test split it scores **R² 0.539, MAE 2.63**, against R² 0.633, MAE 2.31 for the full 74-feature model.
+
+`POST /api/predict` takes the same fields as JSON and returns the predicted rate. `render.yaml` holds the settings for deploying to [Render](https://render.com).
+
+---
+
 ## 🧰 Tech Stack
 
 **Python** · **pandas** · **NumPy** · **Matplotlib** · **Seaborn** · **scikit-learn** (Pipeline, ColumnTransformer, RandomizedSearchCV, permutation importance) · **XGBoost** · **joblib**
